@@ -1,0 +1,55 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            name: macos
+            cmake_args: '"-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64"'
+          - os: windows-latest
+            name: windows
+            cmake_args: ""
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # mx-code and the Max SDK; not recursive, mx-code's own SDK is unused.
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      # py_code's tests/fake_lsp.py stands in for a language server.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Test
+        working-directory: build
+        run: ctest -C Release --output-on-failure
+
+      # A tar keeps the file modes of the .mxo bundles; artifact uploads drop them.
+      - name: Archive externals
+        run: tar -cf externals.tar externals
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: externals-${{ matrix.name }}
+          path: externals.tar
