@@ -6,3 +6,5 @@ mxcode_add_external(
     CORE_SOURCES ck_syntax.cpp shreds.cpp
     GRAMMARS ${CMAKE_CURRENT_SOURCE_DIR}/../../thirdparty/tree-sitter-chuck/src
     TESTS ${CK_CODE_TESTS})
+# chuck-max's Makefile and CI run build/<config>/ck_code_tests.
+set_target_properties(ck_code_tests PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
