@@ -1,0 +1,86 @@
+==================
+expression
+==================
+
+440 sinosc 0.3 *
+
+---
+
+(source_file
+  (expression (number) (identifier) (number) (operator)))
+
+==================
+negative and exponent numbers
+==================
+
+-0.5 1e3 .25 5 -3 -
+
+---
+
+(source_file
+  (expression (number) (number) (number) (number) (number) (operator)))
+
+==================
+definition ends at newline
+==================
+
+def double dup +
+1 double
+
+---
+
+(source_file
+  (definition name: (identifier) body: (body (identifier) (operator)))
+  (expression (number) (identifier)))
+
+==================
+param definition
+==================
+
+def param cutoff 1000
+
+---
+
+(source_file
+  (param_definition name: (identifier) default: (number)))
+
+==================
+let bindings
+==================
+
+5 let x x | 1 2 let | a b | a b +
+
+---
+
+(source_file
+  (expression
+    (number) (binding name: (identifier)) (identifier)
+    (ERROR)
+    (number) (number)
+    (binding (binding_list name: (identifier) name: (identifier)))
+    (identifier) (identifier) (operator)))
+
+==================
+inline param
+==================
+
+0.5 param gain in1 *
+
+---
+
+(source_file
+  (expression (number) (param name: (identifier)) (identifier) (operator)))
+
+==================
+comments
+==================
+
+# header
+1 2 + # tail
+
+---
+
+(source_file
+  (comment)
+  (expression (number) (number) (operator))
+  (comment))
