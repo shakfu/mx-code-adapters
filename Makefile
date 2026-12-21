@@ -7,8 +7,12 @@ MXCODE_DIR ?=
 MAX_SDK_BASE ?=
 CMAKE_ARGS := $(if $(MXCODE_DIR),-DMXCODE_DIR=$(abspath $(MXCODE_DIR))) \
 	$(if $(MAX_SDK_BASE),-DMAX_SDK_BASE=$(abspath $(MAX_SDK_BASE)))
+# sync, sync-check: HOST=../chuck-max [ADAPTERS="ck_code"] (default: those the host has)
+HOST ?=
+ADAPTERS ?=
+PYTEST ?= $(shell command -v pytest >/dev/null 2>&1 && echo pytest || echo "uv run --with pytest pytest")
 
-.PHONY: all build test link setup update-submodules clean
+.PHONY: all build test link setup update-submodules clean sync sync-check
 
 all: build
 
@@ -17,6 +21,15 @@ build:
 
 test: build
 	@cd $(BUILD) && ctest -C Release --output-on-failure
+	@$(PYTEST) -q scripts/tests
+
+sync-check:
+	@test -n "$(HOST)" || { echo "usage: make sync-check HOST=../chuck-max"; exit 2; }
+	@python3 scripts/sync.py check $(HOST) $(ADAPTERS)
+
+sync:
+	@test -n "$(HOST)" || { echo "usage: make sync HOST=../chuck-max"; exit 2; }
+	@python3 scripts/sync.py copy $(HOST) $(ADAPTERS)
 
 link:
 	@for MAX_VERSION in $(MAX_VERSIONS); do \
