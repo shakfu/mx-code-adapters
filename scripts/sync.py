@@ -94,7 +94,7 @@ def run(mode, host, names=None, root=ROOT, out=print):
         changed, missing, extra = compare(src, dst, keep)
         for tag, paths in (("changed", changed), ("missing", missing), ("extra", extra)):
             for p in paths:
-                out(f"{tag:8} {label}/{p}")
+                out(f"{tag:8} {label}/{p.as_posix()}")
         differs |= bool(changed or missing or extra)
         if mode == "copy":
             for p in changed + missing:

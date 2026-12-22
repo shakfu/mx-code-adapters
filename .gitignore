@@ -1,5 +1,12 @@
+.DS_Store
+
 # Prerequisites
 *.d
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
 
 # Object files
 *.o
@@ -57,4 +64,3 @@ dkms.conf
 # Build output
 build/
 externals/
-.DS_Store
