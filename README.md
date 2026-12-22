@@ -11,6 +11,8 @@ Each adapter is developed and tested here, then copied into its host repo.
 | `ck_code` | chuck-max | [chuck~] | `tree-sitter-chuck` |
 | `sapf_code` | sapf-max | [sapf~] | `tree-sitter-sapf` |
 | `sapf_repl` | sapf-max | [sapf~] | (`sapf_code`'s core; mx-code's console) |
+| `max_code` | max-scripting | `max_repl` | |
+| `max_repl` | max-scripting | Max and patchers | (`max_code`'s core; mx-code's console) |
 
 ## Build
 
