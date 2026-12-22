@@ -26,12 +26,12 @@ jobs:
         shell: bash
     steps:
       # mx-code and the Max SDK; not recursive, mx-code's own SDK is unused.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
 
       # py_code's tests/fake_lsp.py stands in for a language server.
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -54,7 +54,7 @@ jobs:
       - name: Archive externals
         run: tar -cf externals.tar externals
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: externals-${{ matrix.name }}
           path: externals.tar
