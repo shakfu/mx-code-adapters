@@ -18,7 +18,6 @@ adapter whose folder exists in HOST/source/projects is synced.
 check exits 1 when anything differs.
 """
 import argparse
-import filecmp
 import re
 import shutil
 import sys
@@ -52,7 +51,8 @@ def files(top):
 def compare(src, dst, keep=frozenset()):
     """(changed, missing, extra) relative paths; `keep` names are not extra."""
     a, b = files(src), files(dst)
-    changed = sorted(p for p in a & b if not filecmp.cmp(src / p, dst / p, shallow=False))
+    # Not filecmp: it caches by size and mtime, which a copy can leave unchanged.
+    changed = sorted(p for p in a & b if (src / p).read_bytes() != (dst / p).read_bytes())
     missing = sorted(a - b)
     extra = sorted(p for p in b - a if p.name not in keep)
     return changed, missing, extra

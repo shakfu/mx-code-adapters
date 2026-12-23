@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Tests for scripts/sync.py on a fake adapters repo and host."""
+import os
 import sys
 from pathlib import Path
 
@@ -89,6 +90,17 @@ def test_copy_updates_and_deletes_only_in_adapter_folder(tmp_path):
     assert not (host / "source/thirdparty/g2").exists()
     assert run("check", host, repo)[0] == 1  # README.md stays extra
     (host / "source/thirdparty/g1/README.md").unlink()
+    assert run("check", host, repo)[0] == 0
+
+
+def test_check_after_copy_with_equal_size_and_mtime(tmp_path):
+    """Windows' clock can give files written in a row one mtime."""
+    repo = make_repo(tmp_path / "repo")
+    host = make_host(tmp_path / "host", repo)
+    write(repo / "source/projects/a_code/a.cpp", "a2")
+    for top in (repo, host):
+        os.utime(top / "source/projects/a_code/a.cpp", (1e9, 1e9))
+    assert run("copy", host, repo)[0] == 0
     assert run("check", host, repo)[0] == 0
 
 
