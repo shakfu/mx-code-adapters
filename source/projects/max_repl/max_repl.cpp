@@ -254,6 +254,11 @@ void ext_main(void *r) {
 	make_bridge();
 	Spec s;
 	s.name = "max_repl";
+	s.color_labels[RoleKeyword] = "Script Keyword Color";
+	s.color_labels[RoleFunction] = "Script Command Color";
+	s.color_labels[RoleBuiltin] = "Message Color";
+	s.color_labels[RoleType] = "Receiver Color";
+	s.color_labels[RoleMeta] = "Script Argument Color";
 	s.create = [](t_mxrepl *x) -> Language * { return new MaxRepl(x); };
 	s.target_label = "Target Patcher"; /* not @patcher: that key embeds a subpatcher in a saved box */
 	s.prompt = ">";

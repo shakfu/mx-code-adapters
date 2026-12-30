@@ -120,6 +120,11 @@ void init(t_class *c) {
 void ext_main(void *r) {
 	mxc::Spec s;
 	s.name = "max_code";
+	s.color_labels[mxc::RoleKeyword] = "Script Keyword Color";
+	s.color_labels[mxc::RoleFunction] = "Script Command Color";
+	s.color_labels[mxc::RoleBuiltin] = "Message Color";
+	s.color_labels[mxc::RoleType] = "Receiver Color";
+	s.color_labels[mxc::RoleMeta] = "Script Argument Color";
 	s.create = [](t_mxcode *x) -> mxc::Language * { return new MaxCode(x); };
 	s.init = init;
 	s.label = "max";

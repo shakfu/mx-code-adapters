@@ -111,11 +111,15 @@ static void init(t_class *c) {
 	class_addmethod(c, (method)joy_code_bang, "bang", 0);
 
 	CLASS_ATTR_SYM(c, "dialect", 0, t_joy_code, dialect);
+	CLASS_ATTR_LABEL(c, "dialect", 0, "Dialect");
+	CLASS_ATTR_CATEGORY(c, "dialect", 0, "Behavior");
 	CLASS_ATTR_ACCESSORS(c, "dialect", NULL, dialect_set);
 	CLASS_ATTR_ENUM(c, "dialect", 0, "joy dsp");
 	CLASS_ATTR_DEFAULT_SAVE_PAINT(c, "dialect", 0, "joy");
 
 	CLASS_ATTR_LONG(c, "autorun", 0, t_joy_code, autorun);
+	CLASS_ATTR_LABEL(c, "autorun", 0, "Run When Patcher Loads");
+	CLASS_ATTR_CATEGORY(c, "autorun", 0, "Behavior");
 	CLASS_ATTR_STYLE(c, "autorun", 0, "onoff");
 	CLASS_ATTR_DEFAULT_SAVE(c, "autorun", 0, "0");
 }
@@ -139,5 +143,8 @@ void ext_main(void *r) {
 	s.color_attrs[RoleType] = "combinatorcolor";
 	s.color_attrs[RoleMeta] = "constantcolor";
 	s.color_attrs[RoleEscape] = "charcolor";
+	s.color_labels[RoleType] = "Combinator Color";
+	s.color_labels[RoleMeta] = "Constant Color";
+	s.color_labels[RoleEscape] = "Character Color";
 	register_class(s);
 }
